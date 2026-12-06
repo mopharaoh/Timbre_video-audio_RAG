@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Timbre studio interface</title>
+  <desc id="desc">A dark editorial split view: a video player with timestamped transcript on the left and a grounded chat on the right.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d11"/>
+      <stop offset="0.55" stop-color="#08090b"/>
+      <stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <radialGradient id="gold" cx="0.2" cy="0" r="0.8">
+      <stop offset="0" stop-color="#e7b978" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#e7b978" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mint" cx="1" cy="1" r="0.8">
+      <stop offset="0" stop-color="#9be3c2" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#9be3c2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#181c22"/>
+      <stop offset="0.6" stop-color="#0d1014"/>
+      <stop offset="1" stop-color="#080a0d"/>
+    </linearGradient>
+    <linearGradient id="goldBtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4cd8d"/>
+      <stop offset="1" stop-color="#e7b978"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b98a4f"/>
+      <stop offset="1" stop-color="#f4cd8d"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <rect width="1200" height="760" fill="url(#gold)"/>
+  <rect width="1200" height="760" fill="url(#mint)"/>
+
+  <!-- top bar -->
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <rect x="48" y="24" width="34" height="34" rx="10" fill="#1a1712" stroke="#4a3b25"/>
+    <g fill="#e7b978">
+      <rect x="57" y="38" width="3" height="7" rx="1.5"/>
+      <rect x="62" y="34" width="3" height="15" rx="1.5"/>
+      <rect x="67" y="30" width="3" height="23" rx="1.5"/>
+      <rect x="72" y="36" width="3" height="11" rx="1.5"/>
+    </g>
+    <text x="94" y="48" font-family="Georgia, serif" font-size="27" fill="#f3efe6">timbre</text>
+    <rect x="178" y="32" width="48" height="19" rx="9.5" fill="none" stroke="#2b2f38"/>
+    <text x="187" y="45" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="1.5" fill="#8b8f98">STUDIO</text>
+
+    <rect x="266" y="31" width="136" height="22" rx="11" fill="#101217" stroke="#22262e"/>
+    <circle cx="280" cy="42" r="3" fill="#9be3c2"/>
+    <text x="290" y="45" font-size="9.5" fill="#8b8f98">Engine ready</text>
+
+    <rect x="944" y="29" width="96" height="26" rx="8" fill="#101217" stroke="#242830"/>
+    <text x="965" y="46" font-size="9.5" fill="#cbc5b9">Library</text>
+    <rect x="1052" y="29" width="100" height="26" rx="8" fill="url(#goldBtn)"/>
+    <text x="1078" y="46" font-size="9.5" font-weight="700" fill="#1b1308">Upload</text>
+    <line x1="48" y1="78" x2="1152" y2="78" stroke="#f3efe6" stroke-opacity="0.07"/>
+  </g>
+
+  <!-- workspace heading -->
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <rect x="48" y="96" width="78" height="30" rx="8" fill="#101217" stroke="#232730"/>
+    <text x="66" y="115" font-size="9.5" fill="#cbc5b9">← Library</text>
+    <text x="144" y="112" font-size="16" font-weight="600" fill="#f3efe6">Quarterly marketing review</text>
+    <text x="144" y="128" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="0.4" fill="#686d77">18m 42s · AR · 41 PASSAGES · AUDIO</text>
+    <rect x="1062" y="98" width="90" height="25" rx="12.5" fill="#122019" stroke="#2a4a3a"/>
+    <circle cx="1076" cy="110.5" r="2.5" fill="#9be3c2"/>
+    <text x="1084" y="113.5" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="0.8" fill="#9be3c2">READY</text>
+  </g>
+
+  <!-- stage panel -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="148" width="690" height="560" rx="18" fill="#101217" stroke="#f3efe6" stroke-opacity="0.08"/>
+  </g>
+  <rect x="48" y="148" width="690" height="330" rx="18" fill="url(#stage)"/>
+  <rect x="48" y="460" width="690" height="18" fill="#101217"/>
+
+  <!-- video frame content -->
+  <g>
+    <rect x="72" y="172" width="642" height="282" rx="12" fill="#05070a" stroke="#ffffff" stroke-opacity="0.05"/>
+    <rect x="72" y="172" width="642" height="282" rx="12" fill="url(#gold)" opacity="0.5"/>
+    <circle cx="393" cy="313" r="34" fill="#e7b978" opacity="0.96"/>
+    <path d="M386 297 L410 313 L386 329 Z" fill="#1b1308"/>
+    <rect x="94" y="188" width="74" height="22" rx="6" fill="#08090b" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="104" y="203" font-family="JetBrains Mono, monospace" font-size="8" fill="#e7b978">CAIRO</text>
+    <g font-family="JetBrains Mono, monospace" font-size="8" fill="#cbc5b9">
+      <text x="92" y="436">00:00</text>
+      <text x="664" y="436">18:42</text>
+    </g>
+    <rect x="132" y="430" width="522" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="132" y="430" width="206" height="3" rx="1.5" fill="url(#bar)"/>
+    <circle cx="338" cy="431.5" r="4.5" fill="#f4cd8d"/>
+  </g>
+
+  <!-- transcript -->
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <circle cx="76" cy="484" r="2.5" fill="#9be3c2"/>
+    <text x="86" y="487" font-size="9" fill="#cbc5b9">Playing</text>
+    <text x="630" y="487" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#686d77">HIDE TRANSCRIPT</text>
+    <line x1="68" y1="500" x2="718" y2="500" stroke="#f3efe6" stroke-opacity="0.07"/>
+    <text x="68" y="518" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1.4" fill="#8b8f98">TRANSCRIPT</text>
+    <text x="672" y="518" font-family="JetBrains Mono, monospace" font-size="7" fill="#686d77">41 SEGMENTS</text>
+
+    <g font-size="9.5">
+      <rect x="66" y="528" width="654" height="30" rx="7" fill="#e7b978" fill-opacity="0.07"/>
+      <text x="78" y="547" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#e7b978">03:12</text>
+      <text x="126" y="547" fill="#f3efe6">The Cairo launch is the main campaign for this quarter, and the budget</text>
+      <text x="126" y="560" fill="#cbc5b9">is twenty thousand dollars.</text>
+
+      <text x="78" y="585" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#686d77">03:28</text>
+      <text x="126" y="585" fill="#cbc5b9">Ahmed will handle the video production, and Salma will coordinate with</text>
+      <text x="126" y="598" fill="#cbc5b9">the agency before the launch.</text>
+
+      <text x="78" y="623" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#686d77">03:47</text>
+      <text x="126" y="623" fill="#cbc5b9">We need the social assets and the landing page ready by the fifth of</text>
+      <text x="126" y="636" fill="#cbc5b9">March, then we meet again on Sunday to finalize everything.</text>
+
+      <text x="78" y="661" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#686d77">04:05</text>
+      <text x="126" y="661" fill="#cbc5b9">The media plan is already approved, so the next step is production.</text>
+    </g>
+  </g>
+
+  <!-- chat panel -->
+  <g filter="url(#shadow)">
+    <rect x="754" y="148" width="398" height="560" rx="18" fill="#101217" stroke="#f3efe6" stroke-opacity="0.08"/>
+  </g>
+  <g font-family="Manrope, Segoe UI, sans-serif">
+    <rect x="772" y="164" width="23" height="23" rx="7" fill="#2a2216" stroke="#4a3b25"/>
+    <path d="M783.5 169.5c.6 3.4 1.9 4.7 5.3 5.3-3.4.6-4.7 1.9-5.3 5.3-.6-3.4-1.9-4.7-5.3-5.3 3.4-.6 4.7-1.9 5.3-5.3Z" fill="#e7b978"/>
+    <text x="804" y="180" font-size="11" font-weight="600" fill="#f3efe6">Ask the recording</text>
+    <text x="804" y="193" font-size="7.5" fill="#686d77">Grounded in the transcript · seeks to the source</text>
+    <rect x="1058" y="170" width="40" height="16" rx="8" fill="#2a2216" stroke="#4a3b25"/>
+    <circle cx="1086" cy="178" r="5" fill="#e7b978"/>
+    <text x="1064" y="180.5" font-size="6.5" fill="#cbc5b9">AUTO</text>
+    <line x1="772" y1="208" x2="1134" y2="208" stroke="#f3efe6" stroke-opacity="0.07"/>
+
+    <!-- user bubble -->
+    <rect x="884" y="228" width="250" height="42" rx="12" fill="#1c2029" stroke="#f3efe6" stroke-opacity="0.07"/>
+    <text x="898" y="246" font-size="9" fill="#f3efe6">What did they say about the Cairo</text>
+    <text x="898" y="259" font-size="9" fill="#f3efe6">launch and the budget?</text>
+
+    <!-- assistant -->
+    <circle cx="780" cy="292" r="2.5" fill="#e7b978"/>
+    <text x="788" y="295" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.1" fill="#e7b978">TIMBRE</text>
+    <text x="772" y="315" font-size="9.5" fill="#cbc5b9">The Cairo launch is the main campaign for</text>
+    <text x="772" y="329" font-size="9.5" fill="#cbc5b9">the quarter, with a budget of twenty thousand</text>
+    <text x="772" y="343" font-size="9.5" fill="#cbc5b9">dollars. Ahmed handles video production and</text>
+    <text x="772" y="357" font-size="9.5" fill="#cbc5b9">Salma coordinates with the agency.</text>
+    <rect x="772" y="367" width="58" height="16" rx="4" fill="#1a1712" stroke="#4a3b25"/>
+    <text x="781" y="378" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#e7b978">03:12</text>
+    <rect x="836" y="367" width="58" height="16" rx="4" fill="#1a1712" stroke="#4a3b25"/>
+    <text x="845" y="378" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#e7b978">03:28</text>
+
+    <text x="772" y="401" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#686d77">3 SOURCES · RERANKED · 1.2 S</text>
+    <line x1="772" y1="414" x2="1134" y2="414" stroke="#f3efe6" stroke-opacity="0.05"/>
+
+    <!-- second exchange -->
+    <rect x="866" y="432" width="268" height="42" rx="12" fill="#1c2029" stroke="#f3efe6" stroke-opacity="0.07"/>
+    <text x="880" y="450" font-size="9" fill="#f3efe6">When is the next meeting?</text>
+    <text x="880" y="463" font-size="9" fill="#f3efe6"> </text>
+
+    <circle cx="780" cy="494" r="2.5" fill="#e7b978"/>
+    <text x="788" y="497" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.1" fill="#e7b978">TIMBRE</text>
+    <text x="772" y="517" font-size="9.5" fill="#cbc5b9">They plan to meet again on Sunday to</text>
+    <text x="772" y="531" font-size="9.5" fill="#cbc5b9">finalize the plan.</text>
+    <rect x="772" y="541" width="58" height="16" rx="4" fill="#1a1712" stroke="#4a3b25"/>
+    <text x="781" y="552" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#e7b978">03:47</text>
+
+    <!-- composer -->
+    <line x1="754" y1="620" x2="1152" y2="620" stroke="#f3efe6" stroke-opacity="0.07"/>
+    <rect x="772" y="638" width="330" height="42" rx="11" fill="#151820" stroke="#333844"/>
+    <text x="788" y="663" font-size="9" fill="#686d77">Ask what was said, who said it, or where…</text>
+    <rect x="1112" y="644" width="30" height="30" rx="8" fill="url(#goldBtn)"/>
+    <path d="M1127 665 V653 M1121 659 L1127 653 L1133 659" fill="none" stroke="#1b1308" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="772" y="694" font-size="7" fill="#686d77">Answers are limited to this recording.</text>
+    <text x="1062" y="694" font-family="JetBrains Mono, monospace" font-size="6.5" fill="#686d77">ENTER TO SEND</text>
+  </g>
+</svg>

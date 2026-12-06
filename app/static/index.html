@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Timbre turns video and audio recordings into timestamped, searchable conversations. Ask anything, then jump to the exact moment.">
+  <title>Timbre — Ask your recordings anything</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#/" id="brand-link" aria-label="Timbre home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><use href="#i-logo"></use></svg>
+        </span>
+        <span class="brand-word">timbre</span>
+        <span class="brand-tag">studio</span>
+      </a>
+
+      <div class="topbar-status" id="engine-status">
+        <span class="status-dot" id="engine-dot"></span>
+        <span id="engine-status-text">Checking engine…</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="library-btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-library"></use></svg>
+          <span class="hide-mobile">Library</span>
+          <span class="count" id="library-count">0</span>
+        </button>
+        <button class="btn btn-primary btn-small" id="new-upload-btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg>
+          <span>Upload</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================ HOME ============================ -->
+      <section id="home-view" class="view home-view">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> Video &amp; audio intelligence</div>
+            <h1>Every word,<br><em>right where it happened.</em></h1>
+            <p class="lede">
+              Upload a recording. Timbre listens, indexes every moment, and answers your
+              questions — then takes you straight to the second that matters.
+            </p>
+            <div class="feature-row">
+              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg> Timestamped answers</span>
+              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"></use></svg> Arabic + English</span>
+              <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg> Local-first</span>
+            </div>
+          </div>
+
+          <div class="upload-wrap">
+            <div class="upload-card" id="dropzone" tabindex="0" role="button" aria-label="Upload a video or audio file">
+              <div class="upload-visual" aria-hidden="true">
+                <span class="halo halo-1"></span>
+                <span class="halo halo-2"></span>
+                <span class="halo halo-3"></span>
+                <span class="upload-icon">
+                  <svg viewBox="0 0 24 24"><use href="#i-upload"></use></svg>
+                </span>
+              </div>
+              <p class="upload-kicker">Start a new session</p>
+              <h2>Drop a recording here</h2>
+              <p class="upload-sub">or <span>browse files</span> from your device</p>
+              <div class="file-types">
+                <span>MP4</span><span>MOV</span><span>MKV</span><span>MP3</span><span>WAV</span><span>M4A</span>
+              </div>
+
+              <div class="upload-progress" id="upload-progress" hidden>
+                <div class="upload-progress-top">
+                  <span id="upload-filename">Uploading…</span>
+                  <span id="upload-percent" class="mono">0%</span>
+                </div>
+                <div class="progress-line"><span id="upload-bar"></span></div>
+                <p id="upload-status">Sending to the studio…</p>
+              </div>
+
+              <input type="file" id="file-input" accept="video/*,audio/*,.mkv,.m4a,.opus,.flac" hidden>
+            </div>
+            <p class="upload-note">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+              Media stays on this machine. Only transcript text leaves it, for embeddings and answers.
+            </p>
+          </div>
+        </div>
+
+        <section class="how">
+          <div class="section-head">
+            <span class="section-label">The method</span>
+            <span class="section-rule"></span>
+          </div>
+          <div class="how-grid">
+            <article>
+              <span class="step-no">01</span>
+              <h3>Transcribe</h3>
+              <p>A code-switching Whisper model listens in Egyptian Arabic and English, using voice activity to respect natural pauses.</p>
+            </article>
+            <article>
+              <span class="step-no">02</span>
+              <h3>Index</h3>
+              <p>Every passage is stored with its start and end time, then indexed for both meaning and exact keywords.</p>
+            </article>
+            <article>
+              <span class="step-no">03</span>
+              <h3>Ask &amp; jump</h3>
+              <p>Your question is matched, reranked, and answered from the transcript. The player seeks to the strongest moment.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="library-section">
+          <div class="section-head library-head">
+            <div>
+              <span class="section-label">Your library</span>
+              <h2>Recent recordings</h2>
+            </div>
+            <span class="library-meta mono" id="library-meta"></span>
+          </div>
+          <div id="library-grid" class="library-grid"></div>
+          <div id="library-empty" class="library-empty" hidden>
+            <div class="empty-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wave"></use></svg></div>
+            <div>
+              <h3>No recordings yet</h3>
+              <p>Your first upload will appear here, with its transcript and conversation intact.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ========================== WORKSPACE ========================== -->
+      <section id="workspace-view" class="view workspace-view" hidden>
+        <div class="workspace-head">
+          <button id="back-btn" class="btn btn-ghost btn-back" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            <span class="hide-mobile">Library</span>
+          </button>
+          <div class="workspace-title">
+            <h2 id="media-title">Recording</h2>
+            <div class="meta-row" id="media-meta"></div>
+          </div>
+          <div class="workspace-actions">
+            <span id="media-status" class="status-pill">Processing</span>
+            <button id="delete-media-btn" class="icon-btn" type="button" title="Delete recording" aria-label="Delete recording">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="stage-panel">
+            <div class="media-frame" id="media-frame">
+              <video id="video-player" playsinline controls preload="metadata" hidden></video>
+
+              <div id="audio-stage" class="audio-stage" hidden>
+                <div class="audio-art" aria-hidden="true">
+                  <span class="audio-ring ring-a"></span>
+                  <span class="audio-ring ring-b"></span>
+                  <span class="audio-ring ring-c"></span>
+                  <span class="audio-disc">
+                    <svg viewBox="0 0 24 24"><use href="#i-wave"></use></svg>
+                  </span>
+                </div>
+                <div class="audio-info">
+                  <p class="audio-kicker">Now playing</p>
+                  <h3 id="audio-title">Recording</h3>
+                  <p id="audio-subtitle">Audio</p>
+                </div>
+                <div class="audio-wave-wrap" id="wave-wrap">
+                  <canvas id="waveform" class="waveform" aria-label="Audio waveform"></canvas>
+                </div>
+                <div class="audio-controls">
+                  <button id="audio-play" class="play-btn" type="button" aria-label="Play">
+                    <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg>
+                    <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"></use></svg>
+                  </button>
+                  <span class="time mono" id="audio-current">00:00</span>
+                  <div class="audio-track" id="audio-track" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <span id="audio-progress"></span>
+                  </div>
+                  <span class="time mono" id="audio-total">00:00</span>
+                </div>
+              </div>
+
+              <div id="processing-stage" class="processing-stage" hidden>
+                <div class="processing-visual" aria-hidden="true">
+                  <span class="proc-ring proc-1"></span>
+                  <span class="proc-ring proc-2"></span>
+                  <span class="proc-ring proc-3"></span>
+                  <span class="proc-core"><svg viewBox="0 0 24 24"><use href="#i-wave"></use></svg></span>
+                </div>
+                <p class="processing-kicker" id="processing-kicker">Preparing your recording</p>
+                <h3 id="processing-title">Listening for every word…</h3>
+                <div class="progress-line big"><span id="processing-bar-main"></span></div>
+                <p class="processing-message" id="processing-message-main">Extracting audio…</p>
+                <div class="stepper" id="stepper">
+                  <span data-stage="preparing"><i></i>Extract</span>
+                  <span data-stage="transcribing"><i></i>Transcribe</span>
+                  <span data-stage="chunking"><i></i>Chunk</span>
+                  <span data-stage="indexing"><i></i>Index</span>
+                </div>
+              </div>
+
+              <div id="media-error" class="media-error" hidden>
+                <span class="error-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+                <h3>This recording couldn't be prepared</h3>
+                <p id="media-error-text">Something went wrong.</p>
+                <button id="retry-btn" class="btn btn-primary btn-small" type="button">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                  Try again
+                </button>
+              </div>
+
+              <div id="seek-flash" class="seek-flash" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>
+                <span>Jumped to <b id="seek-flash-time">00:00</b></span>
+              </div>
+            </div>
+
+            <div class="stage-body">
+              <div class="stage-toolbar">
+                <div class="stage-state">
+                  <span class="pulse-dot" id="stage-pulse"></span>
+                  <span id="stage-state-text">Ready</span>
+                </div>
+                <div class="stage-tools">
+                  <span id="stage-timing" class="mono muted"></span>
+                  <button id="transcript-toggle" class="text-btn" type="button">Hide transcript</button>
+                </div>
+              </div>
+
+              <div class="processing-inline" id="processing-inline" hidden>
+                <div class="progress-line"><span id="processing-bar"></span></div>
+                <span id="processing-message">Working…</span>
+              </div>
+
+              <div class="transcript-head">
+                <span>Transcript</span>
+                <span id="segment-count" class="mono"></span>
+              </div>
+              <div id="transcript-list" class="transcript-list" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section class="chat-panel">
+            <header class="chat-head">
+              <div>
+                <div class="chat-title-row">
+                  <span class="chat-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"></use></svg></span>
+                  <h2>Ask the recording</h2>
+                </div>
+                <p>Grounded in the transcript · seeks to the source</p>
+              </div>
+              <div class="chat-head-actions">
+                <label class="toggle" title="Automatically seek the player to the top result">
+                  <input type="checkbox" id="autoseek-toggle" checked>
+                  <span class="toggle-track"><i></i></span>
+                  <span class="toggle-label">Auto-seek</span>
+                </label>
+                <button id="clear-chat" class="icon-btn" type="button" title="Clear conversation" aria-label="Clear conversation">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+              </div>
+            </header>
+
+            <div id="chat-scroll" class="chat-scroll">
+              <div id="chat-empty" class="chat-empty">
+                <div class="chat-empty-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#i-spark"></use></svg>
+                </div>
+                <h3>Ask the room.</h3>
+                <p>Timbre answers only from this recording, then jumps to the moment it used.</p>
+                <div class="suggestions" id="suggestions">
+                  <button type="button" data-suggestion="Summarize this recording.">Summarize this recording</button>
+                  <button type="button" data-suggestion="What are the key takeaways?">Key takeaways</button>
+                  <button type="button" data-suggestion="What did they say about the main topic?">The main topic</button>
+                </div>
+              </div>
+              <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+            </div>
+
+            <form id="chat-form" class="composer">
+              <div class="composer-box">
+                <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Ask what was said, who said it, or where…" disabled></textarea>
+                <button id="send-btn" type="submit" class="send-btn" aria-label="Send question" disabled>
+                  <svg class="icon icon-send" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+                  <svg class="icon icon-stop" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stop"></use></svg>
+                </button>
+              </div>
+              <div class="composer-hint">
+                <span id="composer-hint-text">Answers are limited to this recording.</span>
+                <span><kbd>Enter</kbd> to send</span>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <span>Local-first studio</span>
+      <span class="footer-dot"></span>
+      <span>Whisper · Qdrant · Cohere · Gemini</span>
+      <span class="footer-right">Built for the moment you need.</span>
+    </footer>
+  </div>
+
+  <audio id="audio-player" preload="metadata" hidden></audio>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 28 28">
+      <rect x="3" y="11" width="2.6" height="6" rx="1.3" fill="currentColor"/>
+      <rect x="7.5" y="7.5" width="2.6" height="13" rx="1.3" fill="currentColor"/>
+      <rect x="12" y="3.5" width="2.6" height="21" rx="1.3" fill="currentColor"/>
+      <rect x="16.5" y="8.5" width="2.6" height="11" rx="1.3" fill="currentColor"/>
+      <rect x="21" y="12" width="2.6" height="4" rx="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5m0 0-5.5 5.5M12 5l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19 12H5m0 0 5.5-5.5M5 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="3.5" width="6" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21m-3.5 0h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3.5 19 6v5.5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m9 12 2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-library" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="4" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="10" y="5" width="4" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="m17.4 6 2.7 12.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor"/>
+      <rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24">
+      <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4.5 7h15M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7m2.5 0-.7 12a1.5 1.5 0 0 1-1.5 1.4H9.2a1.5 1.5 0 0 1-1.5-1.4L7 7m3.2 4v6m3.6-6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V10h-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3.5c.8 4.8 2.7 6.7 7.5 7.5-4.8.8-6.7 2.7-7.5 7.5-.8-4.8-2.7-6.7-7.5-7.5 4.8-.8 6.7-2.7 7.5-7.5Z" fill="currentColor"/>
+      <path d="M18.5 15.5c.3 1.8 1 2.5 2.8 2.8-1.8.3-2.5 1-2.8 2.8-.3-1.8-1-2.5-2.8-2.8 1.8-.3 2.5-1 2.8-2.8Z" fill="currentColor" opacity=".6"/>
+    </symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24">
+      <path d="M3 12h1.5m2.5-5v10m3-13v16m3-12v8m3-10v12m3-8v4M21 12h.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-film" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M7.5 5v14M16.5 5v14M3.5 9.5h4m9 0h4M3.5 14.5h4m9 0h4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 4 21 20H3L12 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 9v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
